@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" aria-label="本の上で眠る茶色い犬">
+  <path d="M28 124h170v18H28z" rx="5" fill="#efb6bc" stroke="#875c4c" stroke-width="3"/><path d="M40 106h174v17H40z" fill="#fff4d8" stroke="#875c4c" stroke-width="3"/><path d="M19 88h184v17H19z" fill="#b5d2ed" stroke="#875c4c" stroke-width="3"/>
+  <path d="M36 92v9m166-9v9M57 109v11m144-11v11M46 127v12m142-12v12" stroke="#fff" stroke-width="3" opacity=".8"/>
+  <path d="M53 78q4-33 43-39 43-7 77 15 18 12 15 28-2 15-20 17H76Q51 96 53 78" fill="#d99a65" stroke="#704936" stroke-width="4"/>
+  <path d="M65 61q-20-21-18 5 2 17 22 20m92-30q24-19 25 5 0 14-18 20" fill="#b87954" stroke="#704936" stroke-width="4" stroke-linecap="round"/>
+  <path d="M69 70q12-9 23 0m35 0q12-9 23 0" fill="none" stroke="#543b32" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="119" cy="79" rx="12" ry="9" fill="#fff0dc"/><path d="m116 77 4 3 4-3-4-3z" fill="#66453b"/><path d="M120 81q-5 7-10 1m10-1q5 7 10 1" fill="none" stroke="#704936" stroke-width="2" stroke-linecap="round"/>
+  <path d="M89 91q23 10 47 0" fill="none" stroke="#f0c79f" stroke-width="9" stroke-linecap="round"/><ellipse cx="98" cy="95" rx="8" ry="5" fill="#f7dfca"/><ellipse cx="130" cy="95" rx="8" ry="5" fill="#f7dfca"/>
+  <path d="M221 80q-7-18 1-30 6 13 3 22 8-16 19-17-5 16-20 25m-2-10q-10-16-20-15 2 13 19 21" fill="#8fbd7d" stroke="#70986c" stroke-width="2" stroke-linejoin="round"/><path d="M213 85h23l-3 22h-17z" fill="#e7b6a3" stroke="#875c4c" stroke-width="3"/><path d="M218 88q5 4 12 0" fill="none" stroke="#fff2e8" stroke-width="2"/>
+  <path d="m36 36 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f4c667"/><circle cx="195" cy="38" r="4" fill="#e995a4"/><path d="M211 44h11m-5-5v11" stroke="#91bd80" stroke-width="3" stroke-linecap="round"/>
+</svg>

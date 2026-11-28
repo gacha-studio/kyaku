@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顧客管理台帳｜確認用プロトタイプ</title>
+  <link rel="stylesheet" href="static/style.css?v=1">
+  <script src="static/app.js?v=1" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><img src="static/cat-laptop.svg" alt=""><span><strong>顧客管理台帳</strong><small>確認用プロトタイプ</small></span></a>
+    <nav aria-label="メインナビゲーション"><a class="nav-link active" href="#top"><span>🐾</span> 顧客一覧</a><button class="nav-link" id="new-customer"><span>🌷</span> 新規登録</button><button class="nav-link" id="export-csv"><span>📋</span> CSV出力</button></nav>
+    <span class="demo-label">HTML · CSS · JavaScript</span>
+  </header>
+  <main class="page-wrap" id="top">
+    <section class="welcome-row"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h1>顧客一覧 <span class="flower">✿</span></h1><p class="subheading">架空データで、画面や操作をご確認いただけます。</p></div><div class="welcome-art" aria-hidden="true"><span>🐦</span><span>🌿</span><span>🐕</span></div></section>
+    <section class="stats-grid" aria-label="集計">
+      <article class="stat-card rose"><span class="stat-icon">👥</span><div><span>登録件数</span><strong id="stat-total">0<small> 件</small></strong></div><span class="stat-doodle">✿</span></article>
+      <article class="stat-card blue"><span class="stat-icon">📦</span><div><span>今月の納入件数</span><strong id="stat-month">0<small> 件</small></strong></div></article>
+      <article class="stat-card yellow"><span class="stat-icon">🗝️</span><div><span>保守満了まで90日以内</span><strong id="stat-expiry">0<small> 件</small></strong></div></article>
+      <article class="stat-card green"><span class="stat-icon">🛡️</span><div><span>サポートパック有り</span><strong id="stat-support">0<small> 件</small></strong></div></article>
+      <div class="stats-side-art" aria-hidden="true"><img src="static/sleepy-dog-books.svg" alt=""></div>
+    </section>
+    <section class="panel filter-panel">
+      <div class="section-heading"><h2>⌕ 検索・絞り込み</h2><span class="hint">条件を組み合わせて探せます</span></div>
+      <form class="filters" id="filter-form">
+        <label class="keyword-field">キーワード<input id="search-keyword" type="search" placeholder="顧客名、担当、コードなど"></label>
+        <label>販売方法<select id="filter-sales"><option value="">すべて</option><option>直販</option><option>代理店</option><option>オンライン</option><option>その他</option></select></label>
+        <label>サポートパック<select id="filter-support"><option value="">すべて</option><option value="yes">有り</option><option value="no">無し</option></select></label>
+        <label>保守満了日<select id="filter-expiry"><option value="">すべて</option><option value="soon">90日以内</option><option value="expired">満了済み</option><option value="none">未設定</option></select></label>
+        <label>顧客種別<select id="filter-type"><option value="">すべて</option></select></label>
+        <button class="button primary search-button" type="submit">⌕ 検索</button><button class="clear-link" id="clear-filters" type="button">解除</button>
+      </form>
+    </section>
+    <section class="panel table-panel">
+      <div class="table-toolbar"><div class="toolbar-actions"><button class="button primary" id="new-customer-table">＋ 新規登録</button><span class="record-count" id="record-count"></span></div><div class="toolbar-right"><button class="button outline" id="export-csv-table">⇩ CSV出力</button><button class="button outline reset-button" id="reset-samples" type="button">サンプルに戻す</button></div></div>
+      <div class="table-scroll"><table><thead><tr><th>番号</th><th>納入日</th><th>エンドユーザー名</th><th>販売方法</th><th>顧客種別</th><th>サポート</th><th>保守満了日</th><th>担当</th><th>操作</th></tr></thead><tbody id="customer-rows"></tbody></table></div>
+      <div class="table-footer"><span id="range-label"></span><div class="pagination" id="pagination"></div></div>
+    </section>
+    <p class="privacy-note">この確認用版は架空データを使用します。変更内容はこのブラウザー内に保存され、ほかのPCとは共有されません。</p>
+  </main>
+  <footer>顧客管理台帳 <span>別PCレビュー用・静的プロトタイプ</span></footer>
+
+  <dialog id="customer-dialog" class="customer-dialog"><form id="customer-form" method="dialog"><div class="dialog-header"><div><p class="eyebrow">CUSTOMER PROFILE</p><h2 id="form-title">新規登録</h2></div><button class="icon-close" type="button" data-close-dialog aria-label="閉じる">×</button></div><div id="form-groups" class="dialog-body"></div><div class="dialog-actions"><button class="button outline" type="button" data-close-dialog>キャンセル</button><button class="button primary" type="submit">保存する</button></div></form></dialog>
+  <dialog id="detail-dialog" class="detail-dialog"><div class="detail-header"><div class="detail-avatar">🐈</div><div class="detail-title"><p class="eyebrow" id="detail-number"></p><h2 id="detail-name"></h2><p id="detail-orderer" class="subheading"></p></div><button class="icon-close" type="button" data-close-dialog aria-label="閉じる">×</button></div><div id="detail-groups" class="dialog-body detail-body"></div><div class="dialog-actions"><button class="button outline" type="button" data-close-dialog>閉じる</button><button class="button primary" type="button" id="detail-edit">✎ 編集する</button></div></dialog>
+  <div class="picker-backdrop" id="picker-backdrop" hidden><section class="picker-popup" role="dialog" aria-modal="true" aria-label="日付を選択"><div class="picker-header"><button type="button" class="picker-nav" data-step="-1" aria-label="前へ">‹</button><h2 id="picker-title"></h2><button type="button" class="picker-nav" data-step="1" aria-label="次へ">›</button></div><div class="picker-weekdays" id="picker-weekdays"></div><div class="picker-days" id="picker-days"></div><div class="picker-months" id="picker-months" hidden></div><div class="picker-footer"><button type="button" class="picker-action" id="picker-clear">クリア</button><div><button type="button" class="picker-action" id="picker-close">閉じる</button><button type="button" class="picker-action primary" id="picker-today">今日</button></div></div></section></div>
+</body>
+</html>
+
